@@ -8,6 +8,8 @@
 // the register does not.
 // -----------------------------------------------------------------------------
 
+import { dateFormatter } from '../dateFormatter.js';
+
 /** Where a vehicle stands with its APK. Stored by users in scene filters: never rename. */
 export const APK_STAGES = {
   OK: 'ok',
@@ -29,7 +31,7 @@ const DAY_MS = 24 * 60 * 60 * 1000;
  */
 export function today(now = new Date()) {
   // en-CA writes dates the ISO way.
-  return new Intl.DateTimeFormat('en-CA', {
+  return dateFormatter('en-CA', {
     timeZone: RDW_TIME_ZONE,
     year: 'numeric',
     month: '2-digit',
